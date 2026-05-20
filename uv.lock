@@ -190,17 +190,36 @@ wheels = [
 
 [[package]]
 name = "mkdocs-shadcn-lwq"
-version = "0.10.9"
-source = { registry = "https://pypi.org/simple" }
+version = "0.10.11"
+source = { directory = "../../../mkdocs-shadcn-lwq" }
 dependencies = [
     { name = "bottle" },
     { name = "gitpython" },
     { name = "mkdocs" },
     { name = "pymdown-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f5/33/6feb9d8dddc21b472fbeac8c7821b3d8e55a63049ccc00967d02791c60c2/mkdocs_shadcn_lwq-0.10.9.tar.gz", hash = "sha256:b0dda44474e71b4128a8d1137c91a3f8f533904966bda4efa7838ecfeacbf9d1", size = 3064281, upload-time = "2026-04-24T08:46:03.664Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/79/78c4a95651c90374966ed1d98a423abbeb3ddca0177d8b16ff73d691dda5/mkdocs_shadcn_lwq-0.10.9-py3-none-any.whl", hash = "sha256:1303942e9dbbfe8d729404b6942f28d4a1569a923f6ba8632fced548307e6ba2", size = 1416031, upload-time = "2026-04-24T08:46:01.963Z" },
+
+[package.metadata]
+requires-dist = [
+    { name = "bottle", specifier = ">=0.13.2" },
+    { name = "gitpython", specifier = ">=3.1.45" },
+    { name = "mkdocs", specifier = ">=1.6.1" },
+    { name = "pymdown-extensions", specifier = ">=10.14.3" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "accessible-pygments", specifier = ">=0.0.4" },
+    { name = "mkdocstrings", extras = ["python"], specifier = ">=0.26.1" },
+    { name = "mypy", specifier = ">=1.12.0" },
+    { name = "pre-commit", specifier = ">=3.5.0" },
+    { name = "pygments", specifier = ">=2.19.1" },
+    { name = "pymdown-extensions", specifier = ">=10.14.2" },
+    { name = "pytest-playwright", specifier = ">=0.5.2" },
+    { name = "ruff", specifier = ">=0.12.11" },
+    { name = "ty", specifier = ">=0.0.1a21" },
+    { name = "types-markdown", specifier = ">=3.7.0.20241204" },
+    { name = "types-pygments", specifier = ">=2.19.0.20250107" },
 ]
 
 [[package]]
@@ -268,7 +287,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "mkdocs", specifier = ">=1.6.1,<2.0" },
-    { name = "mkdocs-shadcn-lwq", specifier = "==0.10.9" },
+    { name = "mkdocs-shadcn-lwq", directory = "../../../mkdocs-shadcn-lwq" },
     { name = "pymdown-extensions", specifier = ">=10.0,<11.0" },
 ]
 

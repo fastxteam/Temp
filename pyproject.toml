@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
   "mkdocs>=1.6.1,<2.0",
-  "mkdocs-shadcn-lwq==0.10.9",
+  "mkdocs-shadcn-lwq==0.10.11",
   "pymdown-extensions>=10.0,<11.0",
 ]
 
@@ -22,3 +22,6 @@ scan-contributions = "auto_docs.docsite:scan_contributions_cli"
 
 [tool.hatch.build.targets.wheel]
 packages = ["auto_docs"]
+
+[tool.uv.sources]
+mkdocs-shadcn-lwq = { path = "../../../mkdocs-shadcn-lwq" }
