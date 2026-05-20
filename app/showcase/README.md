@@ -26,12 +26,12 @@
 
 ## Hover Card 悬浮信息
 
-把鼠标悬停到 [路由规则]^[#route-card]，或者看一个 [行内提示]^[`README.md` 会被当作目录首页，其余 Markdown 则保持普通内容页语义。]。
+把鼠标悬停到 [路由规则]^[#route-card]，或者看一个 [行内提示]^[只有 `app/README.md` 会映射站点首页，其余 Markdown 都按普通内容页处理。]。
 
 /// hover-card | route-card
     position: right
 
-`README.md` 会映射到当前目录的 `index.html`，普通 `*.md` 会映射到同目录下的独立页面。
+只有 `app/README.md` 会映射到站点 `index.html`，子目录里的 `README.md` 和普通 `*.md` 一样都会映射成独立页面。
 
 ///
 
@@ -52,7 +52,8 @@
 /// tab | 路由规则
 
     :::text
-    README.md -> 当前目录 index.html
+    app/README.md -> /index.html
+    app/showcase/README.md -> /showcase/README.html
     其他 *.md -> 当前目录下的独立 html
 ///
 
@@ -64,7 +65,7 @@ $$
 T \approx n_{\text{markdown}} + n_{\text{assets}}
 $$
 
-如果每个目录都保留一个 `README.md`，那么导航的层级信息也能稳定保留下来。
+子目录是否使用 `README.md` 不再影响首页语义，只影响文件名本身的路由。
 
 ## Caption + Autonumber
 
@@ -79,7 +80,7 @@ $$
 ///
 
 !!! note "{#th:route-rule} 路由分配规则"
-    `README.md` 作为目录首页，其他 Markdown 作为普通内容页。
+    只有 `app/README.md` 作为站点首页，其他 Markdown 都作为普通内容页。
 
 ## Excalidraw
 

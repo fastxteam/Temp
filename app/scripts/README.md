@@ -17,6 +17,6 @@ app/
 
 ## 路由示例
 
-- `app/scripts/README.md` -> `/scripts/index.html`
+- `app/scripts/README.md` -> `/scripts/README.html`
 - `app/scripts/cleanup.md` -> `/scripts/cleanup.html`
-- `app/scripts/report/README.md` -> `/scripts/report/index.html`
+- `app/scripts/report/README.md` -> `/scripts/report/README.html`

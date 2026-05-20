@@ -34,7 +34,41 @@ IGNORED_PARTS = {
     "__pycache__",
     "dist",
 }
-IGNORED_SUFFIXES = {".py", ".pyc", ".pyo"}
+ALLOWED_DOC_SUFFIXES = {".md"}
+ALLOWED_ASSET_SUFFIXES = {
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".svg",
+    ".webp",
+    ".bmp",
+    ".ico",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".csv",
+    ".tsv",
+    ".txt",
+    ".pdf",
+    ".css",
+    ".js",
+    ".mjs",
+    ".xml",
+    ".woff",
+    ".woff2",
+    ".ttf",
+    ".otf",
+    ".eot",
+    ".mp4",
+    ".webm",
+    ".mov",
+    ".mp3",
+    ".wav",
+    ".ogg",
+}
+ALLOWED_SOURCE_SUFFIXES = ALLOWED_DOC_SUFFIXES | ALLOWED_ASSET_SUFFIXES
 DOC_CHECKLIST_ITEMS = (
     ("software_copyright", "软著"),
     ("patent", "专利"),
@@ -197,7 +231,7 @@ def _iter_source_files() -> list[Path]:
             continue
         if _is_release_manifest(relative_path):
             continue
-        if path.suffix.lower() in IGNORED_SUFFIXES:
+        if path.suffix.lower() not in ALLOWED_SOURCE_SUFFIXES:
             continue
         files.append(path)
     return sorted(files)
@@ -205,7 +239,7 @@ def _iter_source_files() -> list[Path]:
 
 def _target_relative_path(source_path: Path) -> Path:
     relative_path = source_path.relative_to(APP_DIR)
-    if relative_path.name.lower() == "readme.md":
+    if relative_path == Path("README.md"):
         return relative_path.with_name("index.md")
     if relative_path.name.lower() == "index.md":
         return relative_path.with_suffix("") / "index.md"

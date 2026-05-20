@@ -6,13 +6,13 @@
 
 - Python 脚本放在 `app/`
 - 说明文档和脚本放在一起维护
-- `README.md` 作为目录首页
+- 只有 `app/README.md` 作为站点首页
 - 其他任意 Markdown 都作为普通内容页
 
 ## 下一步
 
 1. 在 `app/` 下按业务拆目录
-2. 每个目录补一个 `README.md`
+2. 子目录按需补说明文档，不强制 `README.md`
 3. 功能说明用单独的 `*.md`
 4. 执行 `uv run build-docs`
 
@@ -23,7 +23,7 @@
 
 ## 能力示例
 
-- `mkdocs-shadcn-lwq` 扩展与插件示例：见 [showcase/index.md](showcase/index.md)
+- `mkdocs-shadcn-lwq` 扩展与插件示例：见 [showcase/README.md](showcase/README.md)
 - 交叉引用、ECharts、代码执行示例：见 [showcase/references.md](showcase/references.md)
 
 
